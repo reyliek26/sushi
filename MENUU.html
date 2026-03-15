@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Pedido de Sushi</title>
+<link rel="icon" type="image/png" sizes="32x32" href="images/img.jpg">
+<style>
+
+body{
+    margin:0;
+    font-family:Arial, Helvetica, sans-serif;
+    background:#e6e6e6;
+}
+
+
+.container{
+    display:flex;
+    height:100vh;
+}
+
+
+.izquierda{
+    width:40%;
+    background:#e6e6e6;
+    text-align:center;
+    padding:40px;
+}
+
+.logo{
+    font-size:10px;
+    margin-bottom:10px;
+}
+
+.logo span{
+    font-size:14px;
+    display:block;
+    color:#666;
+}
+
+.imagen-sushi{
+    width:90%;
+    border-radius:10px;
+    box-shadow:0px 0px 10px rgba(0,0,0,0.3);
+}
+
+
+.derecha{
+    width:40%;
+    background:#e6e6e6;
+    padding:40px;
+}
+
+h2{
+    text-align:center;
+    color: rgb(82, 0, 0);
+}
+
+.precio{
+    text-align:center;
+    font-size:22px;
+    color: #000000;
+    margin-bottom:20px;
+}
+
+form{
+    display:flex;
+    flex-direction:column;
+}
+
+label{
+    margin-top:15px;
+    font-weight:bold;
+}
+
+input, select{
+    padding:8px;
+    margin-top:5px;
+}
+
+button{
+    margin-top:20px;
+    padding:10px;
+    background:#1f7a52;
+    color:white;
+    border:none;
+    cursor:pointer;
+}
+
+button:hover{
+    background:#2aa45b;
+}
+
+.menu{
+display:flex;
+justify-content:center;
+gap:30px;
+margin:20px 0;
+}
+
+.item{
+text-align:center;
+}
+
+.item img{
+width: 150px;
+height: 150px;
+object-fit:cover;
+border-radius:10px;
+box-shadow:0px 2px 6px rgba(0,0,0,0.3);
+transition:0.3s;
+cursor:pointer;
+}
+
+.sushi img:hover{
+transform:scale(1.1);
+}
+
+.sushi p{
+margin-top:5px;
+font-size:14px;
+font-weight:bold;
+color:#7a1f1f;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+
+<div class="izquierda">
+
+<img class="imagen-sushi" src="images/img.jpg" alt="Roll de Sushi">
+
+</div>
+
+
+
+<div class="derecha">
+
+<h2>Realiza tu pedido</h2>
+
+<div class="precio">
+ $160.00 POR CADA ROLL
+</div>
+
+<p></p>
+<div class="menu">
+
+<div class="item">
+<img src="images/Toreadito img.jpg" alt="Toreadito">
+<p>Toreadito</p>
+</div>
+
+<div class="item">
+<img src="images/Banana img.jpg" alt="Banana">
+<p>Banana</p>
+</div>
+
+<div class="item">
+<img src="images/Nory img.jpg" alt="Nory">
+<p>Nory</p>
+</div>
+
+</div>
+<p></p>
+<form id="formPedido">
+
+<label>Pedido</label>
+<select name="pedido">
+<option>Toreadito</option>
+<option>Banana</option>
+<option>Nory</option>
+</select>
+
+<label>Nombre</label>
+<input type="text" name="nombre" required>
+
+<label>Dirección</label>
+<input type="text" name="direccion" required>
+
+<label>Teléfono</label>
+<input type="text" name="telefono" required>
+
+<button type="submit">Enviar Pedido</button>
+
+</form>
+</div>
+
+</div>
+
+<script>
+
+const form = document.getElementById("formPedido");
+
+form.addEventListener("submit", function(e){
+
+e.preventDefault();
+
+fetch("https://script.google.com/macros/s/AKfycbxStBwdeygxIcEXdT2BuSTYkZ7B3Nkh-SoXRHdzFML4mySLuYcR8Y_qXfeTxvFeEpo/exec", {
+method: "POST",
+body: new FormData(form)
+})
+
+.then(response => response.text())
+.then(data => {
+
+alert("✅ Pedido enviado correctamente");
+
+form.reset();
+
+})
+
+.catch(error => {
+alert("❌ Error al enviar el pedido");
+});
+
+});
+
+</script>
+
+</body>
+</html>
